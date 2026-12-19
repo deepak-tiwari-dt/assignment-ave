@@ -1,0 +1,7 @@
+{
+  "name": "Alex Morgan",
+  "role": "Frontend Developer",
+  "skills": ["React", "TypeScript", "Tailwind"],
+  "email": "alex@example.com",
+  "status": "Available for work"
+}

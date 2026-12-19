@@ -1,0 +1,28 @@
+{
+  "name": "profile-card",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run typecheck && npm run build:server && esbuild src/main.tsx --bundle --minify --outdir=public",
+    "start": "npm run build && node dist/server.js",
+    "db": "mkdir -p .data && mongod --dbpath .data --bind_ip 127.0.0.1 --port 27139 --nounixsocket",
+    "seed": "npm run build:server && node dist/server.js --seed",
+    "typecheck": "tsc --noEmit",
+    "build:server": "esbuild server.ts --bundle --platform=node --packages=external --format=esm --outfile=dist/server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "mongodb": "^6.21.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.25.0",
+    "prettier": "^3.8.1",
+    "typescript": "5.9"
+  }
+}
