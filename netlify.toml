@@ -1,0 +1,4 @@
+[build]
+  command = "npm run typecheck && esbuild src/main.tsx --bundle --minify --outdir=public"
+  publish = "public"
+  functions = "netlify/functions"
